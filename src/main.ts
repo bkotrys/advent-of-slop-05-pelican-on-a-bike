@@ -1,6 +1,6 @@
 import './style.css';
 import { drawIcon } from './icons';
-import { Ride, type Mode, type Reward } from './ride';
+import { Ride, initialSpeed, type Mode, type Reward } from './ride';
 import { Scene } from './scene';
 
 function el<T extends HTMLElement>(selector: string) {
@@ -13,6 +13,7 @@ const stage = el('.stage');
 const intro = el('#intro');
 const result = el('.result');
 const cue = el('#stage-key');
+const pace = el('#pace');
 const rules = el<HTMLDialogElement>('#rules');
 const next = el<HTMLButtonElement>('#continue');
 const pause = el<HTMLButtonElement>('#pause');
@@ -83,10 +84,12 @@ function scores() {
   scoreText.textContent = fmt(ride.score);
   lapText.textContent = String(ride.lap).padStart(2, '0');
   bestText.textContent = fmt(best);
+  pace.textContent = `Ride ${ride.attempt} · ${(ride.speed / initialSpeed).toFixed(2)}× speed`;
 }
 function modeUI() {
   stage.dataset.mode = mode;
   intro.hidden = mode !== 'ready';
+  pace.hidden = mode === 'ready';
   result.hidden = mode !== 'paused' && mode !== 'over';
   cue.hidden = mode !== 'running' || ride.elapsed > 4;
   pause.disabled = mode !== 'paused' && mode !== 'running';
@@ -153,7 +156,7 @@ function tick(now: number) {
 function run(fresh: boolean) {
   cancelAnimationFrame(frame);
   if (fresh) {
-    ride = new Ride();
+    if (mode === 'over') ride = new Ride(ride.attempt + 1);
     bestAtStart = best;
     label = '';
     flash = 0;

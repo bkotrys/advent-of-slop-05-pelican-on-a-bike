@@ -352,6 +352,17 @@ kbd {
   border-radius: 50%;
   font-size: 14px;
 }
+#pace {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 4px 9px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 15px/1.2 var(--label);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
 .stage-key {
   position: absolute;
   left: 50%;

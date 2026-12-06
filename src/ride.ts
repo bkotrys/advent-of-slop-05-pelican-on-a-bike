@@ -1,6 +1,8 @@
 export const turn = Math.PI * 2;
 export const startAngle = -0.9;
 export const jumpTime = 0.96;
+export const initialSpeed = 0.57; // radians per second
+const topSpeed = 1.1; // The closest knots are still a full jump apart.
 
 export type Gate = { at: number; fish: boolean; passed: boolean };
 export type Reward = 'knot' | 'fish' | 'lap' | 'fall';
@@ -20,6 +22,7 @@ function gatesFor(lap: number): Gate[] {
 }
 
 export class Ride {
+  readonly attempt: number;
   lap = 1;
   distance = 0;
   elapsed = 0;
@@ -28,6 +31,15 @@ export class Ride {
   fish = 0;
   gates = gatesFor(1);
   fallen = false;
+
+  constructor(attempt = 1) {
+    this.attempt = attempt;
+  }
+
+  get speed() {
+    const boosts = (this.attempt - 1) + (this.lap - 1);
+    return initialSpeed + (topSpeed - initialSpeed) * (boosts / (boosts + 4));
+  }
 
   get height() {
     return Math.max(0, (4 * this.jumpAge * (jumpTime - this.jumpAge)) / (jumpTime * jumpTime));
@@ -42,7 +54,7 @@ export class Ride {
     const events: Reward[] = [];
     this.elapsed += dt;
     this.jumpAge = Math.min(jumpTime, this.jumpAge + dt);
-    this.distance += Math.min(0.57 + (this.lap - 1) * 0.068, 1.13) * dt;
+    this.distance += this.speed * dt;
     for (const gate of this.gates) {
       if (gate.passed || this.distance < gate.at) continue;
       gate.passed = true;

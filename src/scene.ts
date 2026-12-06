@@ -229,7 +229,7 @@ export class Scene {
       forward = Math.cos(a);
     const facing = Math.tanh(forward * 5.5);
     const face = Math.sign(facing || 1) * (0.26 + 0.74 * Math.abs(facing));
-    const pedaling = ride.elapsed * (7 + Math.min(ride.lap, 8) * 0.4);
+    const pedaling = ((ride.lap - 1) * turn + ride.distance) * 13;
     const tilt =
       -0.12 * Math.sin(a) * Math.sign(face) -
       Math.sin((ride.jumpAge / jumpTime) * turn) * 0.09 +

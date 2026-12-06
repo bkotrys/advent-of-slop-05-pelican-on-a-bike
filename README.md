@@ -2,7 +2,7 @@
 
 A one-button high-wire game for Day 5 of Advent of AI Slop. A pelican on a red bicycle circles the wire above a seaside pier. [Play the game](https://bkotrys.github.io/advent-of-slop-05-pelican-on-a-bike/).
 
-Press **Space** or tap the arena just before a red knot. Each knot is worth 10 points. Catch the fish overhead for another 25. A full lap earns 50 points and speeds up the ride. Press **P** to pause. The best score stays in the current browser.
+Press **Space** or tap the arena just before a red knot. Each knot is worth 10 points. Catch the fish overhead for another 25. A full lap earns 50 points and speeds up the ride. Each retry starts faster than the previous ride. Press **P** to pause. Reloading resets the pace and keeps your best score.
 
 ## How it was made
 
